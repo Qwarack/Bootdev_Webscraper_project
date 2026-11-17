@@ -1,6 +1,11 @@
 import unittest
 
-from crawl import get_first_paragraph_from_html, get_heading_from_html, normalize_url
+from crawl import (
+    get_first_paragraph_from_html,
+    get_heading_from_html,
+    get_urls_from_html,
+    normalize_url,
+)
 
 
 class TestCrawl(unittest.TestCase):
@@ -83,6 +88,31 @@ class TestCrawl(unittest.TestCase):
         </body></html>"""
         actual = get_first_paragraph_from_html(input_body)
         expected = ""
+        self.assertEqual(actual, expected)
+
+    """
+    Get_urls_testing
+    """
+
+    def test_get_urls_from_html_absolute(self):
+        input_url = "https://crawler-test.com"
+        input_body = '<html><body><a href="https://crawler-test.com"><span>Boot.dev</span></a></body></html>'
+        actual = get_urls_from_html(input_body, input_url)
+        expected = ["https://crawler-test.com"]
+        self.assertEqual(actual, expected)
+
+    def test_get_urls_from_html_relative(self):
+        input_url = "https://crawler-test.com"
+        input_body = '<html><body><a href="/apes/bananas"><span>Boot.dev</span></a></body></html>'
+        actual = get_urls_from_html(input_body, input_url)
+        expected = ["https://crawler-test.com/apes/bananas"]
+        self.assertEqual(actual, expected)
+
+    def test_get_urls_from_html_get_multiple_tags(self):
+        input_url = "https://crawler-test.com"
+        input_body = '<html><body><a href="https://crawler-test.com"><span>Boot.dev</span></a></body></html>'
+        actual = get_urls_from_html(input_body, input_url)
+        expected = ["https://crawler-test.com"]
         self.assertEqual(actual, expected)
 
 

@@ -1,4 +1,4 @@
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
@@ -26,14 +26,18 @@ def get_heading_from_html(html: str) -> str:
 
 
 def get_first_paragraph_from_html(html: str) -> str:
-    parsed_html: BeautifulSoup = BeautifulSoup(html, "html.parser")
+    parsed_html = BeautifulSoup(html, "html.parser")
 
     main_body = parsed_html.find("main")
-
     body_to_search = main_body if main_body else parsed_html
-
     first_paragraph = body_to_search.find("p")
 
     return (
         first_paragraph.get_text(strip=True) if isinstance(first_paragraph, Tag) else ""
     )
+
+
+def get_urls_from_html(html: str, base_url: str) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+
+    return [urljoin(base_url, tag["href"]) for tag in soup.select("a[href]")]
