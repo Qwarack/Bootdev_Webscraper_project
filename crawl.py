@@ -183,7 +183,7 @@ class AsyncCrawler:
         return self.page_data
 
 
-def crawl_site_async(url: str, max_concurrency, max_pages):
+async def crawl_site_async(url: str, max_concurrency, max_pages):
     async with AsyncCrawler(
         url, max_concurrency=max_concurrency, max_pages=max_pages
     ) as crawler:
